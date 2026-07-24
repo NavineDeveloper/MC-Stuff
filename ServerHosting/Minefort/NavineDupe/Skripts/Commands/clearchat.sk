@@ -1,0 +1,23 @@
+# Author: NavineDeveloper
+# Github: https://github.com/NavineDeveloper
+# File Version: 0.0.1-Alpha
+# LICENSE: IDGAFF as long as you give me credits to what you take from here
+
+# Clearchat Command
+# Since I'm nice, I'll give y'all a damn template you can customize
+
+command /clearchat:
+    permission: clearchat.use.skript
+    permission message: &cIf you can't use the command, then why the fuck are you still trying the damn command!
+    cooldown: 30 seconds
+    cooldown storage: {clearchatcd::%player%}
+    trigger:
+        loop all players:
+            if loop-player is online:
+                loop 1000 times:
+                    broadcast " "
+                if loop-player doesn't have permission "clearchat.feedback.skript":
+                    stop
+                else:
+                    if loop-player has permission "clearchat.feedback.skript":
+                        send "&bChat Has Successfully Been Cleared!" to loop-player
