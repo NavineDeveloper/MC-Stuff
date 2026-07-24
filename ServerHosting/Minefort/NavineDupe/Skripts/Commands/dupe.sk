@@ -1,0 +1,72 @@
+# Author: NavineDeveloper
+# Github: https://github.com/NavineDeveloper
+# File Version: 0.0.1-Alpha
+# LICENSE: IDGAFF as long as you give me credits to what you take from here
+
+
+options:
+    blacklist: bedrock or barrier, command_block, repeating_command_block, chain_command_block, reinforced_deepslate, elytra, dragon_egg, end_portal_frame, shulker_box, white_shulker_box, red_shulker_box, orange_shulker_box, yellow_shulker_box, green_shulker_box, lime_shulker_box, blue_shulker_box, light_blue_shulker_box, purple_shulker_box, magenta_shulker_box, pink_shulker_box, brown_shulker_box, light_gray_shulker_box, gray_shulker_box, black_shulker_box, nether_star, netherite_block, netherite_ingot, ancient_debris
+    interval: 5 seconds
+
+command /navinedupe:
+    trigger:
+        if player is holding {@blacklist}:
+            send "&4&lThat Item Is Currently Blacklisted!!!" to the player
+            stop
+        else:
+            give tool to player
+
+            
+# Items that should NEVER be given
+on load:
+    clear {navine.blacklist::*}
+
+    add bedrock to {navine.blacklist::*}
+    add command block to {navine.blacklist::*}
+    add barrier to {navine.blacklist::*}
+    add structure block to {navine.blacklist::*}
+    add light to {navine.blacklist::*}
+    add debug stick to {navine.blacklist::*}
+    add repeating command block to {navine.blacklist::*}
+    add chain command block to {navine.blacklist::*}
+    add elytra to {navine.blacklist::*}
+    add netherite block to {navine.blacklist::*}
+    add netherite ingot to {navine.blacklist::*}
+    add ancient debris to {navine.blacklist::*}
+    add nether star to {navine.blacklist::*}
+    add reinforced deepslate to {navine.blacklist::*}
+
+command /navineitems [<text>]:
+    permission: op
+    trigger:
+
+        # /navineitems
+        if arg-1 is not set:
+            if {navine.enabled} is true:
+                delete {navine.enabled}
+                broadcast "&cRandom Items has been disabled."
+            else:
+                set {navine.enabled} to true
+                broadcast "&aRandom Items has been enabled."
+
+        # /navineitems on
+        if arg-1 is "on":
+            set {navine.enabled} to true
+            broadcast "&aRandom Items enabled."
+
+        # /navineitems off
+        if arg-1 is "off":
+            delete {navine.enabled}
+            broadcast "&cRandom Items disabled."
+
+every {@interval}:
+    if {navine.enabled} is not true:
+        stop
+
+    loop all players:
+        set {_item} to random item out of all items
+
+        if {_item} is not in {navine.blacklist::*}:
+            give loop-player {_item}
+            send "&aYou received %{_item}%!" to loop-player
+            stop
